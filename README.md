@@ -79,31 +79,41 @@ Também curso **Ciência da Computação na PUC Goiás**, onde fui monitor de Al
 ### [KeycapStore (E-Commerce)](https://github.com/ArrozbR/E-Commerce)
 <a href="https://keycapstore.duckdns.org/"><img src="https://img.shields.io/badge/site-keycapstore.duckdns.org-E5383B?style=flat-square&labelColor=0B090A" alt="Site" /></a>
 
-<img src="https://img.shields.io/badge/status-em_desenvolvimento-BA181B?style=flat-square&labelColor=0B090A" alt="status" />
+<img src="https://img.shields.io/badge/status-conclu%C3%ADdo-660708?style=flat-square&labelColor=0B090A" alt="status" />
 
 <img src="https://img.shields.io/badge/.NET_10-0B090A?style=flat-square&logo=dotnet&logoColor=E5383B" alt=".NET 10" />
+<img src="https://img.shields.io/badge/ASP.NET_Core_MVC-0B090A?style=flat-square&logo=dotnet&logoColor=E5383B" alt="ASP.NET Core MVC" />
 <img src="https://img.shields.io/badge/PostgreSQL-0B090A?style=flat-square&logo=postgresql&logoColor=E5383B" alt="PostgreSQL" />
 <img src="https://img.shields.io/badge/Stripe-0B090A?style=flat-square&logo=stripe&logoColor=E5383B" alt="Stripe" />
 <img src="https://img.shields.io/badge/Docker-0B090A?style=flat-square&logo=docker&logoColor=E5383B" alt="Docker" />
 <img src="https://img.shields.io/badge/GitHub_Actions-0B090A?style=flat-square&logo=githubactions&logoColor=E5383B" alt="GitHub Actions" />
 <img src="https://img.shields.io/badge/Testcontainers-0B090A?style=flat-square" alt="Testcontainers" />
-<img src="https://img.shields.io/badge/HTML5-0B090A?style=flat-square&logo=html5&logoColor=E5383B" alt="HTML5" />
+<img src="https://img.shields.io/badge/Tailwind_CSS-0B090A?style=flat-square&logo=tailwindcss&logoColor=E5383B" alt="Tailwind CSS" />
+<img src="https://img.shields.io/badge/Oracle_Cloud-0B090A?style=flat-square&logo=oracle&logoColor=E5383B" alt="Oracle Cloud" />
+<img src="https://img.shields.io/badge/Nginx-0B090A?style=flat-square&logo=nginx&logoColor=E5383B" alt="Nginx" />
 
 </td>
 <td valign="top">
 
-Loja de keycaps em **ASP.NET Core (.NET 10)** com pagamento por **cartão e Pix via Stripe Checkout**, construída como projeto de portfólio **pronto para produção**, só que rodando em modo teste e com custo zero de infraestrutura.
+Loja online de kits de keycaps em lotes limitados e pré-venda, em **ASP.NET Core MVC (.NET 10)**, com pagamento por **cartão e Pix pela Stripe** e frete cotado no **Melhor Envio**. Projeto de portfólio feito como se fosse para produção, mas rodando em **modo teste** e com **custo zero** de infraestrutura.
 
-**Status:** em desenvolvimento.
+**Status:** concluído em 29/12/2026 (3 meses, 160 PRs) e no ar, só com manutenção.
 
-**Já implementado:**
+**Destaques:**
 
-- **Clean Architecture** em 4 projetos (Domain, Application, Infrastructure, Web), com **teste de arquitetura** que garante que o domínio não depende de nada externo;
-- testes de integração com **WebApplicationFactory + PostgreSQL via Testcontainers**;
-- **CI no GitHub Actions** (build, testes, formatação, **gitleaks**), com actions fixadas por hash e `main` protegida por PR obrigatório;
-- spike da Stripe documentado: mapeamento real dos eventos de webhook de cartão e Pix, incluindo eventos fora de ordem e falhas de Pix.
+- **Clean Architecture** em 4 projetos (Domain, Application, Infrastructure, Web), com **testes de arquitetura** que garantem o sentido das dependências;
+- **webhook assinado da Stripe** como única fonte da verdade do pagamento: **idempotente** (o `event.id` é gravado com UNIQUE na mesma transação), confere valor e moeda e aguenta eventos fora de ordem;
+- **estoque que nunca fica negativo**: reserva por `UPDATE` condicional atômico, **concorrência otimista** e um **extrato** em que toda mudança é anotada na mesma transação;
+- **máquina de estados** do pedido com 14 situações, cancelamento, direito de arrependimento e **reembolso automático**;
+- redes de segurança num job: **conciliação com a Stripe**, liberação de pedidos órfãos, fechamento automático da **pré-venda** e **reposição de estoque** por calendário;
+- e-mails por uma **caixa de saída no banco** (outbox), com novas tentativas e descadastro com um clique;
+- **segurança**: CSP sem script inline, limite de tentativas por IP, login com **Google** e uma auditoria de segurança com as correções testadas;
+- **cerca de 1.000 testes** (unidade e integração com **PostgreSQL real via Testcontainers**), cada um visto falhando com uma sabotagem antes de ser aceito;
+- **CI/CD** no GitHub Actions: formatação, build, testes e **gitleaks**, imagem no GHCR e deploy com aprovação numa VM da **Oracle Cloud** (Nginx + Let's Encrypt);
+- operação: **backup diário criptografado** na Cloudflare R2 com restauração mensal testada, `/health`, monitoramento externo e Dependabot;
+- interface em **Tailwind CSS + GSAP**, em português e inglês, com tema claro e escuro.
 
-**19 ADRs** registram cada decisão de arquitetura, com alternativas rejeitadas e consequências.
+**59 ADRs** registram cada decisão de arquitetura, com alternativas rejeitadas e consequências.
 
 </td>
 </tr>
